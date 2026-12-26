@@ -1,0 +1,6 @@
+# A change shows up within minutes.
+/*
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+/install.*
+  Content-Type: text/plain; charset=utf-8

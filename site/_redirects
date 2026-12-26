@@ -1,0 +1,5 @@
+/ https://jolteditor.com 302
+/stable.json https://github.com/jolteditor/jolt/releases/latest/download/stable.json 302
+/stable.txt https://github.com/jolteditor/jolt/releases/latest/download/stable.txt 302
+/canary.json https://github.com/jolteditor/jolt/releases/download/canary/canary.json 302
+/canary.txt https://github.com/jolteditor/jolt/releases/download/canary/canary.txt 302
