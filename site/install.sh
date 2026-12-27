@@ -94,6 +94,23 @@ install_macos() {
     "$work/new/$name.app/Contents/MacOS/jolt" --version > /dev/null || fail "Jolt does not run on this version of macOS."
     replace "$work/new/$name.app" "$app"
     echo "Installed $("$app/Contents/MacOS/jolt" --version) in $folder."
+
+    # Older versions have no command in them.
+    [ -e "$app/Contents/Resources/bin/$command" ] || return 0
+    # The first is in every terminal's PATH, but only administrators may write there, or nobody where it is missing.
+    commands=/usr/local/bin
+    if [ ! -d "$commands" ] || [ ! -w "$commands" ]; then commands="$HOME/.local/bin"; fi
+    # A program of the same name that isn't Jolt's stays.
+    if [ -e "$commands/$command" ] && ! readlink "$commands/$command" | grep -q "/$name.app/"; then
+        echo "There is another \"$command\" in $commands, which stays."
+        return 0
+    fi
+    mkdir -p "$commands"
+    ln -sfn "$app/Contents/Resources/bin/$command" "$commands/$command"
+    case :$PATH: in
+    *":$commands:"*) echo "Start it with \"$command\", or from the Applications folder." ;;
+    *) echo "Start it from the Applications folder, or with \"$commands/$command\", as that folder is not in the PATH." ;;
+    esac
 }
 
 install_linux() {
