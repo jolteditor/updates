@@ -26,6 +26,7 @@ main() {
         platform=macos-aarch64
         ;;
     Linux-x86_64) platform=linux-x86_64 ;;
+    Linux-aarch64 | Linux-arm64) platform=linux-aarch64 ;;
     *) fail "There is no Jolt for $system on $machine yet." ;;
     esac
     for tool in curl tar; do

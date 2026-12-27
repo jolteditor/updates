@@ -17,12 +17,19 @@ function Install-Jolt {
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     }
 
+    # A PowerShell for x64 is told that the processor is one, on ARM too. This is what Windows itself says.
+    $processor = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment').PROCESSOR_ARCHITECTURE
+    # Windows on ARM runs the version for x64 as well, where there is no other.
+    $platforms = if ($processor -eq 'ARM64') { 'windows-aarch64', 'windows-x86_64' } else { , 'windows-x86_64' }
+
     # A line for each platform: its name, the file's SHA-256 and the address.
     $list = Join-Path ([IO.Path]::GetTempPath()) "jolt-$([guid]::NewGuid()).txt"
     $installer = [IO.Path]::ChangeExtension($list, 'exe')
     try {
         Invoke-WebRequest "$updates/$channel.txt" -OutFile $list -UseBasicParsing
-        $platform, $hash, $url = (Get-Content $list | Where-Object { $_ -match '^windows-x86_64\s' } | Select-Object -First 1) -split '\s+'
+        $lines = @(Get-Content $list)
+        $line = $platforms | ForEach-Object { $lines -match "^$_\s" } | Select-Object -First 1
+        $platform, $hash, $url = $line -split '\s+'
         if (-not $url) { throw "There is no $channel version for Windows yet." }
         Write-Host "Downloading $url"
         Invoke-WebRequest $url -OutFile $installer -UseBasicParsing
