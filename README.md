@@ -10,12 +10,13 @@ Everything in `site` is served as it is. **A push to `master` puts it online.**
 | `/stable.json`, `/canary.json` | The newest version of each channel, for the updater |
 | `/stable.txt`, `/canary.txt` | The same for the install scripts |
 
-The last four are redirects to files of Jolt's releases on GitHub, so a new version changes nothing here:
+The last four redirect to GitHub. A new version needs no change or deployment here.
 
 - **Stable** leads to the release that GitHub marks as the latest. To take back a bad one, mark it as a pre-release on GitHub:
   the one before it is then the latest again.
-- **Canary** leads to the release [`canary`](https://github.com/jolteditor/jolt/releases/tag/canary), whose files are
-  replaced for each version.
+- **Canary** leads to Jolt's [canary-feed branch](https://github.com/jolteditor/jolt/tree/canary-feed).
+  The release job updates the files together after verifying a versioned pre-release. Each feed points at the exact
+  download URLs for its build. Push and verify the seed branch before deploying these redirects.
 
 **These addresses have to stay.** They are built into every copy of Jolt, so they can lead somewhere else but not go away.
 

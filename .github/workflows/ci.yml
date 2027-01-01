@@ -32,3 +32,6 @@ jobs:
           for path in stable.json stable.txt canary.json canary.txt; do
             grep -Eq "^/$path https://[^ ]+ 302$" site/_redirects || { echo "::error::/$path is missing"; exit 1; }
           done
+          for ext in json txt; do
+            grep -Fx "/canary.$ext https://raw.githubusercontent.com/jolteditor/jolt/canary-feed/canary.$ext 302" site/_redirects
+          done
